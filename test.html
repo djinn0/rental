@@ -1,1 +1,41 @@
+<!DOCTYPE html>
+  <head>
+    <title>Test Page</title>
+    <link rel="icon" type="image/x-icon" href="photo/graphic/favicon_anchor.png">
+    <meta name="keywords" content="add keywords">
+    <meta name="description" content="add description">
+    <!--
+    <script src="NavBar.js"></script>
+    <script src="footer.js"></script>
+    -->
 
+    <script>
+      (function() {
+        const counterFile = '/_counter.txt';
+        let count = 0;
+        try {
+          const res = fetch(counterFile);
+          res.then(r => r.text()).then(text => {
+          count = parseInt(text, 10) || 0;
+          });
+        } catch(e) {
+        // no file yet
+        }
+        count++;
+        fetch(counterFile, {
+        method: 'POST',
+        body: count.toString()
+        }).catch(() => {});
+      })();
+    </script>
+
+    
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <style> </style>
+  </head>
+  <body>
+    
+    <h1 class='title'>Test Page</h1>
+
+  </body>
+</html>
